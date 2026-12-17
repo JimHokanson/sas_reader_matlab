@@ -130,8 +130,13 @@ classdef page < handle
                 %   We need to still check for deleted entries. Otherwise
                 %   the only thing left is uncompressed data.
 
+                % % h__earlyDeleteCheckingAndAdvance(obj,fid,file_header,...
+                % %     file_has_deleted_rows,subheaders);
+
+                %JAH: 5/7/2025
                 h__earlyDeleteCheckingAndAdvance(obj,fid,file_header,...
-                    file_has_deleted_rows,subheaders);
+                    obj.has_deleted_rows,subheaders);
+
                 return
             end
 
